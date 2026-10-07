@@ -3,7 +3,6 @@
 namespace App\Http\Controllers;
 
 use App\Models\Product;
-use App\Models\Voorraad;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
@@ -13,10 +12,7 @@ class MagazijnController extends Controller
 {
     public function overzicht(): View
     {
-        $producten = Product::where('IsActief', 1)
-            ->with('voorraad')
-            ->orderBy('Barcode')
-            ->get();
+        $producten = Product::magazijnOverzicht();
 
         return view('magazijn.overzicht', compact('producten'));
     }
@@ -24,20 +20,17 @@ class MagazijnController extends Controller
     public function leveringInfo(Product $product): View
     {
         abort_unless($product->IsActief, 404);
-        $product->load('voorraad');
-        $leveringen = $product->leveringen()
-            ->with('leverancier')
-            ->where('IsActief', 1)
-            ->orderBy('DatumLevering')
-            ->get();
+        $product->laadVoorraad();
+        $leveringen = $product->actieveLeveringen();
+        $leverancier = $leveringen->first();
 
-        return view('magazijn.levering-info', compact('product', 'leveringen'));
+        return view('magazijn.levering-info', compact('product', 'leveringen', 'leverancier'));
     }
 
     public function allergenenInfo(Product $product): View
     {
         abort_unless($product->IsActief, 404);
-        $allergenen = $product->allergenen()->wherePivot('IsActief', 1)->where('Allergeen.IsActief', 1)->get();
+        $allergenen = $product->actieveAllergenen();
 
         return view('magazijn.allergenen-info', compact('product', 'allergenen'));
     }
@@ -51,31 +44,14 @@ class MagazijnController extends Controller
     {
         $validated = $this->validateProduct($request);
 
-        $now = now();
-
-        $product = Product::create([
-            'Naam' => $validated['Naam'],
-            'Barcode' => $validated['Barcode'],
-            'IsActief' => 1,
-            'DatumAangemaakt' => $now,
-            'DatumGewijzigd' => $now,
-        ]);
-
-        Voorraad::create([
-            'ProductId' => $product->Id,
-            'VerpakkingsEenheidinKilogram' => $validated['VerpakkingsEenheidinKilogram'],
-            'AantalAanwezig' => $validated['AantalAanwezig'] ?? null,
-            'IsActief' => 1,
-            'DatumAangemaakt' => $now,
-            'DatumGewijzigd' => $now,
-        ]);
+        Product::aanmakenMetVoorraad($validated);
 
         return redirect()->route('magazijn.overzicht')->with('status', 'Product aangemaakt.');
     }
 
     public function edit(Product $product): View
     {
-        $product->load('voorraad');
+        $product->laadVoorraad();
 
         return view('magazijn.edit', compact('product'));
     }
@@ -84,43 +60,14 @@ class MagazijnController extends Controller
     {
         $validated = $this->validateProduct($request, $product);
 
-        $now = now();
-
-        $product->update([
-            'Naam' => $validated['Naam'],
-            'Barcode' => $validated['Barcode'],
-            'DatumGewijzigd' => $now,
-        ]);
-
-        $voorraad = Voorraad::where('ProductId', $product->Id)->first();
-
-        if ($voorraad) {
-            $voorraad->update([
-                'VerpakkingsEenheidinKilogram' => $validated['VerpakkingsEenheidinKilogram'],
-                'AantalAanwezig' => $validated['AantalAanwezig'] ?? null,
-                'DatumGewijzigd' => $now,
-            ]);
-        } else {
-            Voorraad::create([
-                'ProductId' => $product->Id,
-                'VerpakkingsEenheidinKilogram' => $validated['VerpakkingsEenheidinKilogram'],
-                'AantalAanwezig' => $validated['AantalAanwezig'] ?? null,
-                'IsActief' => 1,
-                'DatumAangemaakt' => $now,
-                'DatumGewijzigd' => $now,
-            ]);
-        }
+        $product->bijwerkenMetVoorraad($validated);
 
         return redirect()->route('magazijn.overzicht')->with('status', 'Product bijgewerkt.');
     }
 
     public function destroy(Product $product): RedirectResponse
     {
-        $now = now();
-
-        $product->update(['IsActief' => 0, 'DatumGewijzigd' => $now]);
-
-        Voorraad::where('ProductId', $product->Id)->update(['IsActief' => 0, 'DatumGewijzigd' => $now]);
+        $product->deactiverenMetVoorraad();
 
         return redirect()->route('magazijn.overzicht')->with('status', 'Product verwijderd.');
     }
