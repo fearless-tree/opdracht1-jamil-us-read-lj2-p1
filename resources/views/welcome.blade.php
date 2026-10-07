@@ -223,6 +223,7 @@
         @auth
             @if (auth()->user()->hasRole('magazijn_medewerker'))
                 <a href="{{ route('magazijn.overzicht') }}" style="position:fixed;bottom:1rem;right:1rem;padding:.75rem 1rem;background:#1f2937;color:white;border-radius:.5rem;z-index:10">Overzicht Magazijn Jamin</a>
+                <a href="{{ route('magazijn.leveranciers.overzicht') }}" style="position:fixed;bottom:4.5rem;right:1rem;padding:.75rem 1rem;background:#1f2937;color:white;border-radius:.5rem;z-index:10">Overzicht leveranciers</a>
             @endif
         @endauth
 </body>

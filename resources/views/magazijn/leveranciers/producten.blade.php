@@ -24,17 +24,29 @@
                             </tr>
                         </thead>
                         <tbody>
-                            @foreach ($producten as $product)
+                            @forelse ($producten as $product)
                                 <tr class="border-b border-gray-200">
                                     <td class="py-2 pr-4">{{ $product->Naam }}</td>
                                     <td class="py-2 pr-4">{{ $product->AantalAanwezig ?? 0 }}</td>
                                     <td class="py-2 pr-4">{{ $product->VerpakkingsEenheidinKilogram ?? '-' }} kg</td>
                                     <td class="py-2 pr-4">{{ \Illuminate\Support\Carbon::parse($product->LaatsteLevering)->format('d-m-Y') }}</td>
                                 </tr>
-                            @endforeach
+                            @empty
+                                <tr class="border-b border-gray-200">
+                                    <td colspan="4" class="py-2 pr-4 text-red-600" role="status">Dit bedrijf heeft tot nu toe geen producten geleverd aan Jamin</td>
+                                </tr>
+                            @endforelse
                         </tbody>
                     </table>
                 </div>
+                @if (empty($producten))
+                    <p class="mt-2 text-sm text-gray-500">Je wordt over 3 seconden teruggestuurd naar het leveranciersoverzicht.</p>
+                    <script>
+                        setTimeout(function () {
+                            window.location.assign({{ \Illuminate\Support\Js::from(route('magazijn.leveranciers.overzicht')) }});
+                        }, 3000);
+                    </script>
+                @endif
                 <div class="mt-6 flex gap-4">
                     <a class="underline text-indigo-600" href="{{ route('magazijn.leveranciers.overzicht') }}">Terug</a>
                     <a class="underline text-indigo-600" href="{{ route('dashboard') }}">Home</a>
