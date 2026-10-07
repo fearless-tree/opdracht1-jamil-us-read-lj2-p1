@@ -30,6 +30,7 @@ Route::get('/klant', function () {
 Route::middleware(['auth', 'verified', 'role:magazijn_medewerker'])->prefix('magazijn')->name('magazijn.')->group(function () {
     Route::get('/', [MagazijnController::class, 'overzicht'])->name('overzicht');
     Route::get('/leveranciers', [LeverancierController::class, 'overzicht'])->name('leveranciers.overzicht');
+    Route::get('/leveranciers/{leverancier}/producten', [LeverancierController::class, 'producten'])->name('leveranciers.producten');
     Route::get('/{product}/levering-info', [MagazijnController::class, 'leveringInfo'])->name('levering-info');
     Route::get('/{product}/allergenen-info', [MagazijnController::class, 'allergenenInfo'])->name('allergenen-info');
 });

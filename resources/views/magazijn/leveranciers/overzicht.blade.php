@@ -27,7 +27,11 @@
                                     <td class="py-2 pr-4">{{ $leverancier->Mobiel }}</td>
                                     <td class="py-2 pr-4">{{ $leverancier->AantalProducten }}</td>
                                     <td class="py-2 text-center">
-                                        {{ $leverancier->AantalProducten }}
+                                        <a class="inline-block text-blue-600" href="{{ route('magazijn.leveranciers.producten', $leverancier->Id) }}" aria-label="Toon producten van {{ $leverancier->Naam }}">
+                                            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                                                <path d="M12 3 3 7.5v9L12 21l9-4.5v-9L12 3ZM3 7.5l9 4.5 9-4.5M12 12v9M7.5 5.25l9 4.5" />
+                                            </svg>
+                                        </a>
                                     </td>
                                 </tr>
                             @empty

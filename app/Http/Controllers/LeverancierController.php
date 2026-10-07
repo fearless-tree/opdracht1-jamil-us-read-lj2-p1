@@ -13,4 +13,12 @@ class LeverancierController extends Controller
 
         return view('magazijn.leveranciers.overzicht', compact('leveranciers'));
     }
+
+    public function producten(Leverancier $leverancier): View
+    {
+        abort_unless($leverancier->IsActief, 404);
+        $producten = $leverancier->geleverdeProducten();
+
+        return view('magazijn.leveranciers.producten', compact('leverancier', 'producten'));
+    }
 }
