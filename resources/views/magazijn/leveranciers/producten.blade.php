@@ -5,6 +5,9 @@
 
     <div class="py-12">
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
+            @if (session('status'))
+                <div class="mb-4 p-4 bg-green-100 text-green-800 rounded-md" role="status">{{ session('status') }}</div>
+            @endif
             <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg p-6">
                 <div class="mb-6 grid grid-cols-2 gap-2 max-w-md">
                     <div class="font-semibold">Naam leverancier:</div><div>{{ $leverancier->Naam }}</div>

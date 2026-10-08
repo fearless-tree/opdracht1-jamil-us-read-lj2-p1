@@ -13,6 +13,16 @@
                     <div class="font-semibold">Mobiel:</div><div>{{ $leverancier->Mobiel }}</div>
                 </div>
 
+                @if (session('levering_fout'))
+                    <div class="mb-4 p-4 bg-red-100 text-red-800 rounded-md" role="alert">{{ session('levering_fout') }}</div>
+                    <p class="mb-4 text-sm text-gray-500">Je wordt over 4 seconden teruggestuurd naar de geleverde producten.</p>
+                    <script>
+                        setTimeout(function () {
+                            window.location.assign({{ \Illuminate\Support\Js::from(route('magazijn.leveranciers.producten', $leverancier)) }});
+                        }, 4000);
+                    </script>
+                @endif
+
                 <form method="POST" action="{{ route('magazijn.leveranciers.levering.opslaan', [$leverancier, $product]) }}">
                     @csrf
                     <div>
