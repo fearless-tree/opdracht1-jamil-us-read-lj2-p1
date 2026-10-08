@@ -21,6 +21,7 @@
                                 <th class="py-2 pr-4">Aantal in magazijn</th>
                                 <th class="py-2 pr-4">Verpakkingseenheid</th>
                                 <th class="py-2 pr-4">Laatste levering</th>
+                                <th class="py-2 text-center">Nieuwe levering</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -30,10 +31,13 @@
                                     <td class="py-2 pr-4">{{ $product->AantalAanwezig ?? 0 }}</td>
                                     <td class="py-2 pr-4">{{ $product->VerpakkingsEenheidinKilogram ?? '-' }} kg</td>
                                     <td class="py-2 pr-4">{{ \Illuminate\Support\Carbon::parse($product->LaatsteLevering)->format('d-m-Y') }}</td>
+                                    <td class="py-2 text-center">
+                                        <a class="text-blue-600 font-bold text-xl" href="{{ route('magazijn.leveranciers.levering', [$leverancier, $product->Id]) }}" aria-label="Nieuwe levering van {{ $product->Naam }}">+</a>
+                                    </td>
                                 </tr>
                             @empty
                                 <tr class="border-b border-gray-200">
-                                    <td colspan="4" class="py-2 pr-4 text-red-600" role="status">Dit bedrijf heeft tot nu toe geen producten geleverd aan Jamin</td>
+                                    <td colspan="5" class="py-2 pr-4 text-red-600" role="status">Dit bedrijf heeft tot nu toe geen producten geleverd aan Jamin</td>
                                 </tr>
                             @endforelse
                         </tbody>
