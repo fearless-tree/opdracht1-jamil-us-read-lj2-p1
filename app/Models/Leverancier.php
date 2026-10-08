@@ -28,6 +28,28 @@ class Leverancier extends Model
         return static::procedure('CALL sp_geleverde_producten(?)', [$this->Id]);
     }
 
+    public function leveringProduct(Product $product): ?object
+    {
+        return static::procedure('CALL sp_levering_product(?, ?)', [$this->Id, $product->Id])[0] ?? null;
+    }
+
+    /**
+     * @param  array{Aantal: int|string, DatumEerstvolgendeLevering: string}  $gegevens
+     */
+    public function toevoegenLevering(Product $product, array $gegevens): bool
+    {
+        return $this->getConnection()->transaction(function () use ($product, $gegevens): bool {
+            $resultaat = static::procedure('CALL sp_toevoegen_levering(?, ?, ?, ?)', [
+                $this->Id,
+                $product->Id,
+                $gegevens['Aantal'],
+                $gegevens['DatumEerstvolgendeLevering'],
+            ]);
+
+            return (bool) $resultaat[0]->Opgeslagen;
+        });
+    }
+
     /**
      * @param  list<int|string|null>  $parameters
      * @return list<object>
