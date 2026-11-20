@@ -2,11 +2,11 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
+use Illuminate\Pagination\LengthAwarePaginator;
 
 class Product extends Model
 {
@@ -20,12 +20,12 @@ class Product extends Model
 
     protected $fillable = ['Naam', 'Barcode', 'IsActief', 'Opmerking', 'DatumAangemaakt', 'DatumGewijzigd'];
 
-    public static function magazijnOverzicht(): Collection
+    public static function magazijnOverzicht(): LengthAwarePaginator
     {
         return static::where('IsActief', 1)
             ->with('voorraad')
             ->orderBy('Barcode')
-            ->get();
+            ->paginate(10);
     }
 
     public function laadVoorraad(): void
@@ -33,7 +33,25 @@ class Product extends Model
         $this->load('voorraad');
     }
 
-    public function actieveLeveringen(): Collection
+    public function actieveLeveringen(): LengthAwarePaginator
+    {
+        return $this->actieveLeveringenQuery()->paginate(10);
+    }
+
+    public function laatsteLevering(): ?Levering
+    {
+        return $this->actieveLeveringenQuery()->reorder()
+            ->orderByDesc('DatumLevering')
+            ->orderByDesc('ProductPerLeverancier.Id')
+            ->first();
+    }
+
+    public function eersteLevering(): ?Levering
+    {
+        return $this->actieveLeveringenQuery()->first();
+    }
+
+    private function actieveLeveringenQuery(): HasMany
     {
         return $this->leveringen()
             ->leftJoin('Leverancier', 'ProductPerLeverancier.LeverancierId', '=', 'Leverancier.Id')
@@ -41,16 +59,15 @@ class Product extends Model
                 'Leverancier.ContactPersoon', 'Leverancier.LeverancierNummer', 'Leverancier.Mobiel')
             ->where('ProductPerLeverancier.IsActief', 1)
             ->orderBy('DatumLevering')
-            ->orderBy('ProductPerLeverancier.Id')
-            ->get();
+            ->orderBy('ProductPerLeverancier.Id');
     }
 
-    public function actieveAllergenen(): Collection
+    public function actieveAllergenen(): LengthAwarePaginator
     {
         return $this->allergenen()
             ->wherePivot('IsActief', 1)
             ->where('Allergeen.IsActief', 1)
-            ->get();
+            ->paginate(10);
     }
 
     /**

@@ -36,7 +36,7 @@
                             <tr class="border-b border-gray-200">
                                 <td colspan="4" class="py-2 pr-4 text-red-600" role="status">
                                     Er is van dit product op dit moment geen voorraad aanwezig,
-                                    de verwachte eerstvolgende levering is: {{ $leveringen->last()?->DatumEerstvolgendeLevering?->format('d-m-Y') ?? 'onbekend' }}
+                                    de verwachte eerstvolgende levering is: {{ $volgendeLevering?->format('d-m-Y') ?? 'onbekend' }}
                                 </td>
                             </tr>
                         @endif
@@ -55,6 +55,7 @@
                     </tbody>
                 </table>
 
+                <div class="mt-4">{{ $leveringen->links() }}</div>
                 <p class="mt-6"><a class="underline text-indigo-600" href="{{ route('magazijn.overzicht') }}">Terug naar overzicht</a></p>
             </div>
         </div>

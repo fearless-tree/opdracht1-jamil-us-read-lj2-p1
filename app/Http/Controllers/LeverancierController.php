@@ -12,7 +12,7 @@ class LeverancierController extends Controller
 {
     public function overzicht(): View
     {
-        $leveranciers = Leverancier::overzicht();
+        $leveranciers = Leverancier::magazijnOverzicht();
 
         return view('magazijn.leveranciers.overzicht', compact('leveranciers'));
     }
@@ -20,7 +20,7 @@ class LeverancierController extends Controller
     public function producten(Leverancier $leverancier): View
     {
         abort_unless($leverancier->IsActief, 404);
-        $producten = $leverancier->geleverdeProducten();
+        $producten = $leverancier->productenPagina();
 
         return view('magazijn.leveranciers.producten', compact('leverancier', 'producten'));
     }

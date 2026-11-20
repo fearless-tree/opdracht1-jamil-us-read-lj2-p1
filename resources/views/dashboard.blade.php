@@ -14,6 +14,8 @@
 
                     @if (auth()->user()->hasRole('admin'))
                         <p class="mt-4"><a class="underline text-indigo-600" href="{{ route('admin.dashboard') }}">Ga naar admin-pagina</a></p>
+                    @elseif (auth()->user()->hasRole('manager'))
+                        <p class="mt-4"><a class="underline text-indigo-600" href="{{ route('manager.dashboard') }}">Jamin Manager</a></p>
                     @elseif (auth()->user()->hasRole('klant'))
                         <p class="mt-4"><a class="underline text-indigo-600" href="{{ route('klant.dashboard') }}">Ga naar klant-pagina</a></p>
                     @elseif (auth()->user()->hasRole('magazijn_medewerker'))

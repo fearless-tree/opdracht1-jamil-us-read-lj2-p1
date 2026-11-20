@@ -10,6 +10,10 @@ return new class extends Migration
      */
     public function up(): void
     {
+        if (DB::getDriverName() === 'sqlite') {
+            return;
+        }
+
         foreach (explode(';', file_get_contents(database_path('migrations/create.sql'))) as $statement) {
             if (trim($statement) !== '') {
                 DB::unprepared($statement);
@@ -22,6 +26,10 @@ return new class extends Migration
      */
     public function down(): void
     {
+        if (DB::getDriverName() === 'sqlite') {
+            return;
+        }
+
         DB::statement('DROP TABLE IF EXISTS ProductPerAllergeen');
         DB::statement('DROP TABLE IF EXISTS ProductPerLeverancier');
         DB::statement('DROP TABLE IF EXISTS Magazijn');
