@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1136 652" role="img" aria-labelledby="title description">
+  <title id="title">Klassendiagram Jamin Wijzigen leverancier</title>
+  <desc id="description">De routes voor managers gebruiken de middleware EnsureUserHasRole en roepen LeverancierWijzigController aan. De controller gebruikt WijzigLeverancierRequest voor validatie en het model Leverancier voor gegevens. Het model gebruikt PDO om MySQL stored procedures aan te roepen.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1l8 4-8 4" fill="none" stroke="#526379" stroke-width="1.4"/>
+    </marker>
+    <style>
+      text { font-family: Arial, sans-serif; fill: #182638; }
+      .title { font-weight: 700; font-size: 27px; }
+      .name { font-size: 17px; font-weight: 700; text-anchor: middle; }
+      .member { font-family: Consolas, monospace; font-size: 14px; }
+      .note { font-size: 14px; }
+      .box { fill: white; stroke: #526379; stroke-width: 1.4; }
+      .band { fill: #e9eff6; stroke: #526379; stroke-width: 1.4; }
+      .dependency { fill: none; stroke: #526379; stroke-width: 1.4; stroke-dasharray: 5 4; marker-end: url(#arrow); }
+    </style>
+  </defs>
+  <rect width="1136" height="652" fill="#f7f9fc"/>
+  <text x="32" y="45" class="title">Klassendiagram Jamin Wijzigen leverancier</text>
+  <text x="32" y="70" class="note">Backend opdracht 3 · Userstory 01</text>
+
+  <g transform="translate(32 104)">
+    <rect width="290" height="100" class="box"/>
+    <rect width="290" height="36" class="band"/>
+    <text x="145" y="24" class="name">EnsureUserHasRole</text>
+    <text x="13" y="60" class="member">+ handle(…): Response</text>
+    <text x="13" y="83" class="note">Managerrol op alle leveranciersroutes</text>
+  </g>
+  <g transform="translate(358 104)">
+    <rect width="419" height="160" class="box"/>
+    <rect width="419" height="36" class="band"/>
+    <text x="209" y="24" class="name">LeverancierWijzigController</text>
+    <text x="13" y="61" class="member">− VELDEN: array</text>
+    <path d="M0 72h419" stroke="#526379"/>
+    <text x="13" y="94" class="member">+ index(): View</text>
+    <text x="13" y="113" class="member">+ show(request, leverancier): View</text>
+    <text x="13" y="132" class="member">+ edit(request, leverancier): View</text>
+    <text x="13" y="151" class="member">+ update(request, leverancier): RedirectResponse</text>
+  </g>
+  <g transform="translate(813 104)">
+    <rect width="291" height="122" class="box"/>
+    <rect width="291" height="36" class="band"/>
+    <text x="145" y="24" class="name">WijzigLeverancierRequest</text>
+    <text x="13" y="61" class="member">+ authorize(): bool</text>
+    <text x="13" y="81" class="member">+ rules(): array</text>
+    <text x="13" y="101" class="member">+ messages(): array</text>
+  </g>
+  <g transform="translate(358 322)">
+    <rect width="419" height="170" class="box"/>
+    <rect width="419" height="36" class="band"/>
+    <text x="209" y="24" class="name">Leverancier</text>
+    <text x="13" y="61" class="member"># table: string = Leverancier</text>
+    <text x="13" y="80" class="member"># primaryKey: string = Id</text>
+    <path d="M0 91h419" stroke="#526379"/>
+    <text x="13" y="113" class="member">+ wijzigOverzicht(): LengthAwarePaginator</text>
+    <text x="13" y="132" class="member">+ wijzigDetails(): ?object</text>
+    <text x="13" y="151" class="member">+ wijzigen(gegevens): bool</text>
+    <text x="238" y="151" class="member">− procedure(…): array</text>
+  </g>
+  <g transform="translate(813 322)">
+    <rect width="291" height="113" class="box"/>
+    <rect width="291" height="36" class="band"/>
+    <text x="145" y="24" class="name">PDO</text>
+    <text x="13" y="60" class="member">+ prepare(query): PDOStatement</text>
+    <text x="13" y="87" class="note">Uitvoering met gebonden parameters</text>
+  </g>
+  <g transform="translate(358 542)">
+    <rect width="419" height="76" rx="4" class="box"/>
+    <text x="14" y="26" class="note">MySQL leest Leverancier en Contact via stored procedures.</text>
+    <text x="14" y="49" class="note">De update van beide tabellen loopt in één transactie.</text>
+  </g>
+  <path d="M322 156h34M777 156h34M568 264v56M777 376h34M568 492v48" class="dependency"/>
+  <text x="578" y="300" class="note">vraagt gegevens op en bewaart wijzigingen</text>
+</svg>
