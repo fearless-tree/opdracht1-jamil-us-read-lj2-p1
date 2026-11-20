@@ -40,6 +40,7 @@
                         </tbody>
                     </table>
                 </div>
+                <div class="mt-4">{{ $leveranciers->links() }}</div>
                 <p class="mt-6"><a class="underline text-indigo-600" href="{{ route('dashboard') }}">Home</a></p>
             </div>
         </div>

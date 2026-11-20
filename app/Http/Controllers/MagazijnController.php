@@ -22,9 +22,12 @@ class MagazijnController extends Controller
         abort_unless($product->IsActief, 404);
         $product->laadVoorraad();
         $leveringen = $product->actieveLeveringen();
-        $leverancier = $leveringen->first();
+        $leverancier = $product->eersteLevering();
+        $volgendeLevering = (int) $product->voorraad?->AantalAanwezig === 0
+            ? $product->laatsteLevering()?->DatumEerstvolgendeLevering
+            : null;
 
-        return view('magazijn.levering-info', compact('product', 'leveringen', 'leverancier'));
+        return view('magazijn.levering-info', compact('product', 'leveringen', 'leverancier', 'volgendeLevering'));
     }
 
     public function allergenenInfo(Product $product): View

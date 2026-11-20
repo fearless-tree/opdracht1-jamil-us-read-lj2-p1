@@ -46,7 +46,8 @@
                         </tbody>
                     </table>
                 </div>
-                @if (empty($producten))
+                <div class="mt-4">{{ $producten->links() }}</div>
+                @if ($producten->total() === 0)
                     <p class="mt-2 text-sm text-gray-500">Je wordt over 3 seconden teruggestuurd naar het leveranciersoverzicht.</p>
                     <script>
                         setTimeout(function () {
