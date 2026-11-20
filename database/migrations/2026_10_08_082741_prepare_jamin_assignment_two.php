@@ -10,6 +10,10 @@ return new class extends Migration
      */
     public function up(): void
     {
+        if (DB::getDriverName() === 'sqlite') {
+            return;
+        }
+
         foreach (['Product', 'Allergeen', 'Leverancier', 'Magazijn', 'ProductPerAllergeen', 'ProductPerLeverancier'] as $table) {
             DB::statement("ALTER TABLE `$table` MODIFY Opmerking VARCHAR(255) NULL, MODIFY DatumAangemaakt DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6), MODIFY DatumGewijzigd DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6) ON UPDATE CURRENT_TIMESTAMP(6)");
         }
@@ -36,6 +40,10 @@ return new class extends Migration
      */
     public function down(): void
     {
+        if (DB::getDriverName() === 'sqlite') {
+            return;
+        }
+
         foreach (['Product', 'Allergeen', 'Leverancier', 'Magazijn', 'ProductPerAllergeen', 'ProductPerLeverancier'] as $table) {
             DB::statement("ALTER TABLE `$table` MODIFY Opmerking VARCHAR(250) NULL, MODIFY DatumAangemaakt DATETIME(6) NOT NULL, MODIFY DatumGewijzigd DATETIME(6) NOT NULL");
         }

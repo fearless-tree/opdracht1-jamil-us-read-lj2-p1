@@ -46,6 +46,7 @@
                         @endforeach
                     </tbody>
                 </table></div>
+                <div class="mt-4">{{ $producten->links() }}</div>
             </div>
         </div>
     </div>
