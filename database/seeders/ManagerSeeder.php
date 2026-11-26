@@ -12,7 +12,7 @@ class ManagerSeeder extends Seeder
      */
     public function run(): void
     {
-        User::firstOrCreate(['email' => 'manager@test.com'], [
+        User::firstOrCreate(['email' => 'manager@jamin.nl'], [
             'name' => 'Jamin Manager',
             'password' => 'password',
             'role' => 'manager',

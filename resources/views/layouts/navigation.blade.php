@@ -15,6 +15,11 @@
                     <x-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
                         {{ __('Dashboard') }}
                     </x-nav-link>
+                    @if (auth()->user()->hasRole('manager'))
+                        <x-nav-link :href="route('manager.leveranciers.index')" :active="request()->routeIs('manager.leveranciers.*')">
+                            Wijzigen Leveranciers
+                        </x-nav-link>
+                    @endif
                 </div>
             </div>
 
@@ -70,6 +75,11 @@
             <x-responsive-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
                 {{ __('Dashboard') }}
             </x-responsive-nav-link>
+            @if (auth()->user()->hasRole('manager'))
+                <x-responsive-nav-link :href="route('manager.leveranciers.index')" :active="request()->routeIs('manager.leveranciers.*')">
+                    Wijzigen Leveranciers
+                </x-responsive-nav-link>
+            @endif
         </div>
 
         <!-- Responsive Settings Options -->
