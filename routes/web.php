@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AllergeenController;
 use App\Http\Controllers\LeverancierController;
 use App\Http\Controllers\LeverancierWijzigController;
 use App\Http\Controllers\MagazijnController;
@@ -33,6 +34,8 @@ Route::middleware(['auth', 'verified', 'role:manager'])->prefix('manager')->name
     Route::resource('leveranciers', LeverancierWijzigController::class)
         ->only(['index', 'show', 'edit', 'update'])
         ->parameters(['leveranciers' => 'leverancier']);
+    Route::get('/allergenen', [AllergeenController::class, 'index'])->name('allergenen.index');
+    Route::get('/allergenen/{product}/leverancier', [AllergeenController::class, 'leverancier'])->name('allergenen.leverancier');
 });
 
 Route::middleware(['auth', 'verified', 'role:magazijn_medewerker'])->prefix('magazijn')->name('magazijn.')->group(function () {
