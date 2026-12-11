@@ -7,6 +7,8 @@ return new class extends Migration
 {
     private const PROCEDURES = [
         'sp_actieve_allergenen',
+        'sp_aantal_producten_met_allergeen',
+        'sp_producten_met_allergeen',
     ];
 
     public function up(): void

@@ -19,4 +19,47 @@ BEGIN
     ORDER BY Naam;
 END$$
 
+-- Step: 02
+-- Goal: Het aantal regels in het overzicht, nodig voor de paginering.
+--       Zonder allergeen (NULL) worden alle producten met allergenen geteld.
+DROP PROCEDURE IF EXISTS sp_aantal_producten_met_allergeen$$
+CREATE PROCEDURE sp_aantal_producten_met_allergeen(IN p_allergeen_id INT UNSIGNED)
+BEGIN
+    SELECT COUNT(*) AS Aantal
+    FROM ProductPerAllergeen ppa
+    INNER JOIN Product p ON p.Id = ppa.ProductId
+    INNER JOIN Allergeen a ON a.Id = ppa.AllergeenId
+    WHERE ppa.IsActief = 1
+      AND p.IsActief = 1
+      AND a.IsActief = 1
+      AND (p_allergeen_id IS NULL OR a.Id = p_allergeen_id);
+END$$
+
+-- Step: 03
+-- Goal: Een pagina van het overzicht met producten die allergenen bevatten,
+--       gesorteerd (A-Z) op naam product
+DROP PROCEDURE IF EXISTS sp_producten_met_allergeen$$
+CREATE PROCEDURE sp_producten_met_allergeen(
+    IN p_allergeen_id INT UNSIGNED,
+    IN p_offset INT UNSIGNED,
+    IN p_aantal INT UNSIGNED
+)
+BEGIN
+    SELECT p.Id AS ProductId,
+           p.Naam AS ProductNaam,
+           a.Naam AS AllergeenNaam,
+           a.Omschrijving,
+           m.AantalAanwezig
+    FROM ProductPerAllergeen ppa
+    INNER JOIN Product p ON p.Id = ppa.ProductId
+    INNER JOIN Allergeen a ON a.Id = ppa.AllergeenId
+    LEFT JOIN Magazijn m ON m.ProductId = p.Id AND m.IsActief = 1
+    WHERE ppa.IsActief = 1
+      AND p.IsActief = 1
+      AND a.IsActief = 1
+      AND (p_allergeen_id IS NULL OR a.Id = p_allergeen_id)
+    ORDER BY p.Naam, a.Naam
+    LIMIT p_aantal OFFSET p_offset;
+END$$
+
 DELIMITER ;
