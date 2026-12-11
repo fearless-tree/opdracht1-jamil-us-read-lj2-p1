@@ -2,13 +2,15 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\RoeptStoredProceduresAan;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Pagination\LengthAwarePaginator;
-use PDO;
 
 class Leverancier extends Model
 {
+    use RoeptStoredProceduresAan;
+
     protected $table = 'Leverancier';
 
     protected $primaryKey = 'Id';
@@ -110,23 +112,6 @@ class Leverancier extends Model
 
             return (bool) $resultaat[0]->Opgeslagen;
         });
-    }
-
-    /**
-     * @param  list<int|string|null>  $parameters
-     * @return list<object>
-     */
-    private static function procedure(string $sql, array $parameters = []): array
-    {
-        $statement = (new static)->getConnection()->getPdo()->prepare($sql);
-
-        try {
-            $statement->execute($parameters);
-
-            return $statement->fetchAll(PDO::FETCH_OBJ);
-        } finally {
-            $statement->closeCursor();
-        }
     }
 
     public function leveringen(): HasMany
