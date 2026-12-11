@@ -67,6 +67,15 @@ class Leverancier extends Model
         ]);
     }
 
+    /**
+     * De leverancier van een product. Stad, Straat en Huisnummer zijn null
+     * als er geen adresgegevens bekend zijn.
+     */
+    public function gegevensVanProduct(int $productId): ?object
+    {
+        return static::procedure('CALL sp_leverancier_van_product(?)', [$productId])[0] ?? null;
+    }
+
     public function wijzigDetails(): ?object
     {
         return static::procedure('CALL sp_leverancier_details(?)', [$this->Id])[0] ?? null;
