@@ -42,6 +42,7 @@
                     </table>
                 </div>
                 <div class="mt-6 flex flex-col gap-4">
+                    {{ $producten->withQueryString()->links() }}
                     <a class="self-end underline text-indigo-600" href="{{ route('manager.dashboard') }}">Home</a>
                 </div>
             </div>
