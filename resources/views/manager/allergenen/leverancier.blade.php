@@ -6,6 +6,10 @@
     <div class="py-12">
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
             <div class="bg-white shadow-sm sm:rounded-lg p-6">
+                @if ($foutmelding)
+                    <p class="mb-6 rounded-md bg-red-50 p-4 text-red-700" role="alert">{{ $foutmelding }}</p>
+                @endif
+
                 <div class="overflow-x-auto">
                     <table class="w-full min-w-[42rem] text-left border-collapse">
                         <thead>
@@ -19,18 +23,22 @@
                             </tr>
                         </thead>
                         <tbody>
-                            <tr class="border-b border-gray-200">
-                                <td class="py-2 pr-4">{{ $leverancier->Naam }}</td>
-                                <td class="py-2 pr-4">{{ $leverancier->ContactPersoon }}</td>
-                                <td class="py-2 pr-4">{{ $leverancier->Mobiel }}</td>
-                                @if ($leverancier->Stad === null)
-                                    <td colspan="3" class="py-2 pr-4">Er zijn geen adresgegevens bekend</td>
-                                @else
-                                    <td class="py-2 pr-4">{{ $leverancier->Stad }}</td>
-                                    <td class="py-2 pr-4">{{ $leverancier->Straat }}</td>
-                                    <td class="py-2 pr-4">{{ $leverancier->Huisnummer }}</td>
-                                @endif
-                            </tr>
+                            @if ($leverancier !== null)
+                                <tr class="border-b border-gray-200">
+                                    <td class="py-2 pr-4">{{ $leverancier->Naam }}</td>
+                                    <td class="py-2 pr-4">{{ $leverancier->ContactPersoon }}</td>
+                                    <td class="py-2 pr-4">{{ $leverancier->Mobiel }}</td>
+                                    @if ($leverancier->Stad === null)
+                                        <td colspan="3" class="py-2 pr-4">Er zijn geen adresgegevens bekend</td>
+                                    @else
+                                        <td class="py-2 pr-4">{{ $leverancier->Stad }}</td>
+                                        <td class="py-2 pr-4">{{ $leverancier->Straat }}</td>
+                                        <td class="py-2 pr-4">{{ $leverancier->Huisnummer }}</td>
+                                    @endif
+                                </tr>
+                            @elseif ($foutmelding === null)
+                                <tr><td colspan="6" class="py-2">Er is geen leverancier bekend voor dit product.</td></tr>
+                            @endif
                         </tbody>
                     </table>
                 </div>

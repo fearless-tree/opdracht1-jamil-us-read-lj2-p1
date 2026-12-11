@@ -11,7 +11,7 @@ class Allergeen extends Model
 {
     use RoeptStoredProceduresAan;
 
-    private const PER_PAGINA = 4;
+    public const PER_PAGINA = 4;
 
     protected $table = 'Allergeen';
 

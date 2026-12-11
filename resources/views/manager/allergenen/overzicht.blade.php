@@ -6,6 +6,10 @@
     <div class="py-12">
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
             <div class="bg-white shadow-sm sm:rounded-lg p-6">
+                @if ($foutmelding)
+                    <p class="mb-6 rounded-md bg-red-50 p-4 text-red-700" role="alert">{{ $foutmelding }}</p>
+                @endif
+
                 <form method="GET" action="{{ route('manager.allergenen.index') }}" class="mb-6 flex flex-wrap items-center gap-4">
                     <label for="allergeen" class="font-medium">Allergeen:</label>
                     <select id="allergeen" name="allergeen" class="rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
@@ -43,7 +47,9 @@
                                     </td>
                                 </tr>
                             @empty
-                                <tr><td colspan="5" class="py-2">Er zijn geen producten met allergenen gevonden.</td></tr>
+                                @if ($foutmelding === null)
+                                    <tr><td colspan="5" class="py-2">Er zijn geen producten met allergenen gevonden.</td></tr>
+                                @endif
                             @endforelse
                         </tbody>
                     </table>
