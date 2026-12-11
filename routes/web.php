@@ -35,6 +35,7 @@ Route::middleware(['auth', 'verified', 'role:manager'])->prefix('manager')->name
         ->only(['index', 'show', 'edit', 'update'])
         ->parameters(['leveranciers' => 'leverancier']);
     Route::get('/allergenen', [AllergeenController::class, 'index'])->name('allergenen.index');
+    Route::get('/allergenen/{product}/leverancier', [AllergeenController::class, 'leverancier'])->name('allergenen.leverancier');
 });
 
 Route::middleware(['auth', 'verified', 'role:magazijn_medewerker'])->prefix('magazijn')->name('magazijn.')->group(function () {

@@ -25,6 +25,7 @@
                                 <th scope="col" class="py-2 pr-4">Naam Allergeen</th>
                                 <th scope="col" class="py-2 pr-4">Omschrijving</th>
                                 <th scope="col" class="py-2 pr-4">Aantal Aanwezig</th>
+                                <th scope="col" class="py-2 text-center">info</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -34,9 +35,14 @@
                                     <td class="py-2 pr-4">{{ $product->AllergeenNaam }}</td>
                                     <td class="py-2 pr-4">{{ $product->Omschrijving }}</td>
                                     <td class="py-2 pr-4">{{ $product->AantalAanwezig }}</td>
+                                    <td class="py-2 text-center">
+                                        <a class="inline-flex h-7 w-7 items-center justify-center rounded-full border border-indigo-600 font-bold text-indigo-600 hover:bg-indigo-50"
+                                           href="{{ route('manager.allergenen.leverancier', ['product' => $product->ProductId, 'allergeen' => $gekozenAllergeen, 'page' => $producten->currentPage()]) }}"
+                                           aria-label="Leveranciergegevens van {{ $product->ProductNaam }}">?</a>
+                                    </td>
                                 </tr>
                             @empty
-                                <tr><td colspan="4" class="py-2">Er zijn geen producten met allergenen gevonden.</td></tr>
+                                <tr><td colspan="5" class="py-2">Er zijn geen producten met allergenen gevonden.</td></tr>
                             @endforelse
                         </tbody>
                     </table>
