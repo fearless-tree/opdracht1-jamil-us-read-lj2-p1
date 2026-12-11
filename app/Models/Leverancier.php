@@ -2,13 +2,15 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\RoeptStoredProceduresAan;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Pagination\LengthAwarePaginator;
-use PDO;
 
 class Leverancier extends Model
 {
+    use RoeptStoredProceduresAan;
+
     protected $table = 'Leverancier';
 
     protected $primaryKey = 'Id';
@@ -65,6 +67,15 @@ class Leverancier extends Model
         ]);
     }
 
+    /**
+     * De leverancier van een product. Stad, Straat en Huisnummer zijn null
+     * als er geen adresgegevens bekend zijn.
+     */
+    public function gegevensVanProduct(int $productId): ?object
+    {
+        return static::procedure('CALL sp_leverancier_van_product(?)', [$productId])[0] ?? null;
+    }
+
     public function wijzigDetails(): ?object
     {
         return static::procedure('CALL sp_leverancier_details(?)', [$this->Id])[0] ?? null;
@@ -110,23 +121,6 @@ class Leverancier extends Model
 
             return (bool) $resultaat[0]->Opgeslagen;
         });
-    }
-
-    /**
-     * @param  list<int|string|null>  $parameters
-     * @return list<object>
-     */
-    private static function procedure(string $sql, array $parameters = []): array
-    {
-        $statement = (new static)->getConnection()->getPdo()->prepare($sql);
-
-        try {
-            $statement->execute($parameters);
-
-            return $statement->fetchAll(PDO::FETCH_OBJ);
-        } finally {
-            $statement->closeCursor();
-        }
     }
 
     public function leveringen(): HasMany
