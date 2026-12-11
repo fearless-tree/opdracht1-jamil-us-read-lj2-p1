@@ -16,6 +16,7 @@
                     </select>
                     <button type="submit" class="rounded-md bg-gray-800 px-4 py-2 text-sm font-semibold text-white hover:bg-gray-700">Maak selectie</button>
                 </form>
+                <x-input-error :messages="$errors->get('allergeen')" class="-mt-4 mb-6" />
 
                 <div class="overflow-x-auto">
                     <table class="w-full min-w-[42rem] text-left border-collapse">

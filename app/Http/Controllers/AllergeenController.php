@@ -2,10 +2,10 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\OverzichtAllergenenRequest;
 use App\Models\Allergeen;
 use App\Models\Leverancier;
 use App\Models\Product;
-use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 class AllergeenController extends Controller
@@ -20,9 +20,9 @@ class AllergeenController extends Controller
         $this->leverancierModel = $leverancierModel;
     }
 
-    public function index(Request $request): View
+    public function index(OverzichtAllergenenRequest $request): View
     {
-        $allergeenId = $request->filled('allergeen') ? $request->integer('allergeen') : null;
+        $allergeenId = $request->allergeenId();
 
         return view('manager.allergenen.overzicht', [
             'title' => 'Overzicht Allergenen',
