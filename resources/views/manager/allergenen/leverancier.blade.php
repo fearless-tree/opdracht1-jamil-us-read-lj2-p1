@@ -23,9 +23,13 @@
                                 <td class="py-2 pr-4">{{ $leverancier->Naam }}</td>
                                 <td class="py-2 pr-4">{{ $leverancier->ContactPersoon }}</td>
                                 <td class="py-2 pr-4">{{ $leverancier->Mobiel }}</td>
-                                <td class="py-2 pr-4">{{ $leverancier->Stad }}</td>
-                                <td class="py-2 pr-4">{{ $leverancier->Straat }}</td>
-                                <td class="py-2 pr-4">{{ $leverancier->Huisnummer }}</td>
+                                @if ($leverancier->Stad === null)
+                                    <td colspan="3" class="py-2 pr-4">Er zijn geen adresgegevens bekend</td>
+                                @else
+                                    <td class="py-2 pr-4">{{ $leverancier->Stad }}</td>
+                                    <td class="py-2 pr-4">{{ $leverancier->Straat }}</td>
+                                    <td class="py-2 pr-4">{{ $leverancier->Huisnummer }}</td>
+                                @endif
                             </tr>
                         </tbody>
                     </table>
