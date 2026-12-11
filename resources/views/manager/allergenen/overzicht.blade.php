@@ -6,6 +6,17 @@
     <div class="py-12">
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
             <div class="bg-white shadow-sm sm:rounded-lg p-6">
+                <form method="GET" action="{{ route('manager.allergenen.index') }}" class="mb-6 flex flex-wrap items-center gap-4">
+                    <label for="allergeen" class="font-medium">Allergeen:</label>
+                    <select id="allergeen" name="allergeen" class="rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
+                        <option value="">Alle allergenen</option>
+                        @foreach ($allergenen as $allergeen)
+                            <option value="{{ $allergeen->Id }}" @selected($gekozenAllergeen === (int) $allergeen->Id)>{{ $allergeen->Naam }}</option>
+                        @endforeach
+                    </select>
+                    <button type="submit" class="rounded-md bg-gray-800 px-4 py-2 text-sm font-semibold text-white hover:bg-gray-700">Maak selectie</button>
+                </form>
+
                 <div class="overflow-x-auto">
                     <table class="w-full min-w-[42rem] text-left border-collapse">
                         <thead>
