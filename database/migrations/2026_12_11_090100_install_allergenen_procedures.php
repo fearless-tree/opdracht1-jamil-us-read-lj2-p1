@@ -9,6 +9,7 @@ return new class extends Migration
         'sp_actieve_allergenen',
         'sp_aantal_producten_met_allergeen',
         'sp_producten_met_allergeen',
+        'sp_leverancier_van_product',
     ];
 
     public function up(): void
